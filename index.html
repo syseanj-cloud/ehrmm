@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>UST Date Invite 💛</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(135deg, #fffbea, #fff, #fffae6);
+      color: #333;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #ffcc00;
+      font-size: 2.5rem;
+      margin-top: 30px;
+      text-shadow: 1px 1px gray;
+    }
+
+    .choices, .cafes, .date-section {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #ffcc00;
+      border: none;
+      color: #333;
+      padding: 12px 20px;
+      margin: 10px;
+      font-size: 1.1rem;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 2px 2px 5px gray;
+    }
+
+    button:hover {
+      background: #ffe066;
+      transform: scale(1.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .thankyou {
+      font-size: 1.8rem;
+      margin-top: 30px;
+      color: #ffcc00;
+      font-weight: bold;
+    }
+
+    .footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      color: gray;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      font-size: 24px;
+      color: red;
+      animation: floatUp 3s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+    }
+
+    input, select {
+      padding: 10px;
+      border: 2px solid #ffcc00;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>💛 Where do you want to go? 💛</h1>
+
+  <div class="choices">
+    <button onclick="showCafes('noval')">P. Noval</button>
+    <button onclick="showCafes('espana')">España</button>
+    <button onclick="showCafes('lacson')">Lacson</button>
+    <button onclick="showCafes('dapitan')">Dapitan</button>
+  </div>
+
+  <div id="cafes" class="cafes hidden"></div>
+
+  <div id="date-section" class="date-section hidden">
+    <h2>When are you free to go with me? 😳</h2>
+    <label for="date">Pick a date (hahaha bisaya):</label><br>
+    <input type="date" id="date"><br><br>
+    <label for="freeTime">Or type when you're free:</label><br>
+    <input type="text" id="freeTime" placeholder="Ex. Friday after class"><br><br>
+    <button onclick="submitAnswer()">Submit</button>
+  </div>
+
+  <div id="thankyou" class="thankyou hidden"></div>
+
+  <div class="footer">✨ Made by a Future Engr. from UST ✨</div>
+
+  <script>
+    function showCafes(area) {
+      const cafesDiv = document.getElementById("cafes");
+      cafesDiv.innerHTML = "";
+
+      if (area === "noval") {
+        cafesDiv.innerHTML = `
+          <button onclick="askDate('Goodside Cafe')">Goodside Cafe</button>
+          <button onclick="askDate('Heyday Cafe')">Heyday Cafe</button>
+        `;
+      } else if (area === "espana") {
+        cafesDiv.innerHTML = `
+          <button onclick="askDate('Sumu')">Sumu</button>
+          <button onclick="askDate('Calle Cafe')">Calle Cafe</button>
+        `;
+      } else if (area === "lacson") {
+        cafesDiv.innerHTML = `
+          <button onclick="askDate('Somewhere Cafe')">Somewhere Cafe</button>
+        `;
+      } else if (area === "dapitan") {
+        cafesDiv.innerHTML = `
+          <button onclick="askDate('Mood and Coffee')">Mood and Coffee</button>
+          <button onclick="askDate('Somedae')">Somedae</button>
+        `;
+      }
+
+      cafesDiv.classList.remove("hidden");
+      spawnHeart();
+    }
+
+    function askDate(cafe) {
+      document.getElementById("date-section").classList.remove("hidden");
+      document.getElementById("date-section").dataset.cafe = cafe;
+      spawnHeart();
+    }
+
+    function submitAnswer() {
+      const cafe = document.getElementById("date-section").dataset.cafe;
+      const date = document.getElementById("date").value;
+      const freeTime = document.getElementById("freeTime").value;
+
+      let message = `You chose ${cafe}! 💛<br>`;
+      if (date) message += `Date: ${date}<br>`;
+      if (freeTime) message += `Free Time: ${freeTime}<br>`;
+      message += "Thank you ngani ❤️";
+
+      document.getElementById("thankyou").innerHTML = message;
+      document.getElementById("thankyou").classList.remove("hidden");
+      spawnHeart();
+    }
+
+    function spawnHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.top = (window.innerHeight - 50) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 3000);
+    }
+  </script>
+</body>
+</html>
